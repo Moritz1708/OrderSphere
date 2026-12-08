@@ -100,6 +100,12 @@
   <data name="Cart.Empty" xml:space="preserve">
     <value>Your cart is empty.</value>
   </data>
+  <data name="Cart.SignInHeading" xml:space="preserve">
+    <value>Sign in to view your cart</value>
+  </data>
+  <data name="Cart.SignInHint" xml:space="preserve">
+    <value>Your cart is tied to your account. You can browse the shop and products without signing in.</value>
+  </data>
   <data name="Cart.EmptyHeading" xml:space="preserve">
     <value>Your cart is empty</value>
   </data>

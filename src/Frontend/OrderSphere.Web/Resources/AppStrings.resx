@@ -100,6 +100,12 @@
   <data name="Cart.Empty" xml:space="preserve">
     <value>Dein Warenkorb ist leer.</value>
   </data>
+  <data name="Cart.SignInHeading" xml:space="preserve">
+    <value>Melde dich an, um deinen Warenkorb zu sehen</value>
+  </data>
+  <data name="Cart.SignInHint" xml:space="preserve">
+    <value>Der Warenkorb wird deinem Konto zugeordnet. Shop und Produkte kannst du ohne Anmeldung ansehen.</value>
+  </data>
   <data name="Cart.EmptyHeading" xml:space="preserve">
     <value>Dein Warenkorb ist leer</value>
   </data>
