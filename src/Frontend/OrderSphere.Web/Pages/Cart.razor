@@ -1,9 +1,9 @@
 @page "/cart"
-@attribute [Authorize]
 @implements IDisposable
 @inject IOrderingClient Ordering
 @inject CartState CartState
 @inject ISnackbar Snackbar
+@inject NavigationManager Navigation
 @inject IStringLocalizer<AppStrings> L
 
 <PageTitle>@L["Cart.PageTitle"]</PageTitle>
@@ -14,6 +14,15 @@
     @if (_loading)
     {
         <OsListSkeleton Rows="3" />
+    }
+    else if (!_isAuthenticated)
+    {
+        <OsEmptyState Icon="@Icons.Material.Outlined.Login"
+                      Title="@L["Cart.SignInHeading"]"
+                      Body="@L["Cart.SignInHint"]"
+                      ActionText="@L["Auth.SignIn"]"
+                      ActionIcon="@Icons.Material.Outlined.Login"
+                      OnAction="() => LoginRedirect.Go(Navigation)" />
     }
     else if (_items.Count == 0)
     {
@@ -80,12 +89,17 @@
     private List<CartItemDto> _items = [];
     private bool _loading = true;
     private bool _busy;
+    private bool _isAuthenticated;
+
+    [CascadingParameter] private Task<AuthenticationState>? AuthState { get; set; }
 
     private decimal Subtotal => _items.Sum(x => x.Price * x.Quantity);
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
         CartState.OnChange += OnCartChanged;
+        if (AuthState is not null)
+            _isAuthenticated = (await AuthState).User.Identity?.IsAuthenticated == true;
         SyncFromCartState();
         _loading = false;
     }
